@@ -53,6 +53,7 @@ function Login() {
     if (validateForm()) {
       setLoading(true)
       try {
+        const endpoint = isLogin ? 'login' : 'register'
         const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
         const response = await fetch(`${API_URL}/api/auth/${endpoint}`, {
           method: "POST",
