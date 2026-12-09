@@ -12,6 +12,8 @@ function App() {
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
 
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+
   const validateEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     return emailRegex.test(email)
@@ -52,7 +54,7 @@ function App() {
       setLoading(true)
       try {
         const endpoint = isLogin ? 'login' : 'register'
-        const response = await fetch(`http://localhost:5000/api/auth/${endpoint}`, {
+        const response = await fetch(`${API_URL}/api/auth/${endpoint}`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
